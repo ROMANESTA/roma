@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title id="titleTag">SinJim — سين/جيم (لعبة أسئلة وأجوبة)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@discord/embedded-app-sdk@latest"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 id="gameTitle">SinJim — سين/جيم</h1>
+      <div id="discordStatus" class="status">التحقّق من اتصال ديسكورد…</div>
+    </header>
+
+    <main class="wrap">
+      <aside class="panel">
+        <h2>الإعداد</h2>
+        <div class="row">
+          <label>الاسم:</label>
+          <input id="playerName" placeholder="اسمك" maxlength="16" />
+        </div>
+
+        <div id="onlineBlock" class="online">
+          <h3>وضع الأونلاين (Supabase)</h3>
+          <div class="row">
+            <button id="createRoomBtn">إنشاء غرفة (مضيف)</button>
+            <input id="joinCode" placeholder="كود الغرفة" />
+            <button id="joinRoomBtn">انضمام</button>
+          </div>
+          <div class="small">لتفعيل هذا الوضع، عبّ <code>SUPABASE_URL</code> و<code>SUPABASE_ANON_KEY</code> داخل <code>env.js</code>.</div>
+          <div class="small">كود غرفتي: <b id="roomCodeLabel">—</b></div>
+        </div>
+
+        <div class="row">
+          <button id="offlineModeBtn">وضع الشاشة المشتركة (بدون أونلاين)</button>
+        </div>
+
+        <hr/>
+        <h3>لوحة المتصدرين (في هذه الجلسة)</h3>
+        <table id="scores"><thead><tr><th>#</th><th>اللاعب</th><th>النقاط</th></tr></thead><tbody></tbody></table>
+      </aside>
+
+      <section class="panel main">
+        <div id="hostTools" class="host">
+          <h2>أدوات المضيف</h2>
+          <div class="row">
+            <button id="startQuizBtn">بدء الجولة</button>
+            <button id="nextQBtn">السؤال التالي</button>
+            <label>الوقت: <input id="timerSeconds" type="number" min="5" max="120" value="20"/> ث</label>
+          </div>
+          <div class="row">
+            <textarea id="questionInput" rows="3" placeholder="نص السؤال (أو اختر من بنك الأسئلة)"></textarea>
+          </div>
+          <div class="grid2">
+            <input id="optA" placeholder="اختيار أ" />
+            <input id="optB" placeholder="اختيار ب" />
+            <input id="optC" placeholder="اختيار ج" />
+            <input id="optD" placeholder="اختيار د" />
+          </div>
+          <div class="row">
+            الإجابة الصحيحة:
+            <select id="correctSelect">
+              <option value="A">أ</option>
+              <option value="B">ب</option>
+              <option value="C">ج</option>
+              <option value="D">د</option>
+            </select>
+            <button id="pushQBtn">إرسال السؤال</button>
+            <button id="revealBtn">إظهار الحلّ وتسجيل النقاط</button>
+          </div>
+          <div class="row">
+            <select id="bankSelect"></select>
+            <button id="loadFromBankBtn">تحميل من بنك الأسئلة</button>
+          </div>
+        </div>
+
+        <div id="playerView" class="player">
+          <h2>السؤال الحالي</h2>
+          <div id="qText" class="qbox">—</div>
+          <div class="grid2">
+            <button class="choice" data-k="A" id="btnA">أ) —</button>
+            <button class="choice" data-k="B" id="btnB">ب) —</button>
+            <button class="choice" data-k="C" id="btnC">ج) —</button>
+            <button class="choice" data-k="D" id="btnD">د) —</button>
+          </div>
+          <div class="row">
+            <div id="timer">⏳ 00</div>
+            <div id="statusMsg" class="small">اختر إجابتك قبل انتهاء الوقت.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">سين/جيم — لعبة أسئلة وأجوبة. أضف أسئلتك في <code>questions.json</code> أو من واجهة المضيف.</footer>
+
+    <script type="module" src="env.js"></script>
+    <script type="module" src="sdk.js"></script>
+    <script type="module" src="realtime.js"></script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
